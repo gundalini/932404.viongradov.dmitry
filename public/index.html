@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Погода PWA — Лаб 6</title>
+    <link rel="stylesheet" href="/style.css">
+    
+
+
+    <link rel="manifest" href="/manifest.json">
+
+    
+    <meta name="theme-color" content="#2563eb">
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/about">О проекте</a>
+        </nav>
+
+        <h1>Прогноз погоды</h1>
+        <p>Выберите город (или введите несуществующий для проверки 404):</p>
+
+        <div class="controls">
+            <select id="citySelect">
+                <option value="Moscow">Moscow</option>
+                <option value="London">London</option>
+                <option value="Tokyo">Tokyo</option>
+                <option value="Berlin">Berlin</option>
+                <option value="Paris">Paris</option>
+                <option value="Atlantis">Atlantis (тест 404)</option>
+            </select>
+
+            <select id="unitsSelect">
+                <option value="metric">°C (Metric)</option>
+                <option value="imperial">°F (Imperial)</option>
+            </select>
+
+            <button id="getWeatherBtn">Узнать</button>
+        </div>
+
+        <div id="result" class="result-box">
+            Нажмите «Узнать», чтобы сделать запрос к API...
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
