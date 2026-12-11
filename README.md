@@ -1,90 +1,128 @@
-# Лабораторная работа №6. Погода PWA
+# Лабораторная работа №7. Работа с базой данных (SQLite) и CRUD-операции
 
-**Вариант 6 - «Погода по городу» (mock API)**
+**Вариант 6 - «Комментарии к посту» **
 
 Выполнил: Виноградов Дмитрий, группа 932404.
 
-## Что было реализовано
+## Что реализовали
 
 - Express-сервер на Node.js.
-- Раздача статических файлов из папки `public`.
-- Маршруты `/`, `/about` и `/api/weather/:city`.
-- Mock-данные о погоде для 5 городов: Moscow, London, Tokyo, Berlin, Paris.
-- Обработка параметра пути `:city` и query-параметра `units`.
-- JSON-ответы и обработка ошибки `404` для неизвестного города.
-- PWA: манифест с иконками и service worker для офлайн-режима.
+- База данных SQLite (файл `data/comments.db`, создаётся автоматически).
+- Таблица `comments` с полями `id`, `post_id`, `author`, `content`, `created_at`.
+- Модульные функции работы с БД в отдельном файле `db.js`:
+  создание, чтение (с фильтром), чтение по id и удаление.
+- REST-маршруты `/api/comments`.
+- Демонстрационная страница для ручной проверки CRUD в браузере.
+- Сортировка комментариев по дате (новые сверху).
+- Валидация: пустой `content` → `400`, несуществующий `post_id` допустим.
+  создание и удаление.
 
-## Технологии которые были использованы:
+## Технологии
 
-- Node.js
-- Express 5.3.0
+- Node.js (v22.5+ — для встроенного модуля `node:sqlite`)
+- Express 5.3
+- Встроенный SQLite-драйвер `node:sqlite`
 - HTML, CSS, JavaScript
-- Web App Manifest
-- Service Worker
 
-## Запуск
-
-```powershell
-npm install
-npm start
-```
-
-Приложение доступно по адресу:
+## Структура проекта
 
 ```text
-http://localhost:3000
+lab7/
+├─ package.json
+├─ db.js              # схема БД и модульные CRUD-функции
+├─ server.js          # Express-приложение и маршруты
+├─ data/
+│  └─ comments.db     # создаётся при первом запуске
+├─ public/
+│  ├─ index.html
+│  ├─ app.js
+│  └─ style.css
+└─ README.md
 ```
+
+
+
+| Поле | Тип | Описание |
+|---|---|---|
+| `id` | INTEGER PRIMARY KEY AUTOINCREMENT | Идентификатор комментария |
+| `post_id` | INTEGER | Идентификатор поста (не проверяется на существование) |
+| `author` | TEXT | Автор (по умолчанию `Anonymous`) |
+| `content` | TEXT NOT NULL | Текст комментария (не может быть пустым) |
+| `created_at` | DATETIME DEFAULT CURRENT_TIMESTAMP | Дата создания |
 
 ## Маршруты
 
 | Метод | Маршрут | Назначение |
 |---|---|---|
-| GET | `/` | Главная страница |
-| GET | `/about` | Страница «О проекте» |
-| GET | `/api/weather/:city` | Погода по городу |
+| GET | `/api/comments` | Список всех комментариев (по дате, новые сверху) |
+| GET | `/api/comments?post_id=5` | Комментарии конкретного поста |
+| POST | `/api/comments` | Создание комментария |
+| DELETE | `/api/comments/:id` | Удаление комментария по id |
 
-Query-параметр `?units=metric` возвращает температуру в градусах Цельсия,
-`?units=imperial` — в градусах Фаренгейта.
+## Запросы
 
-## Пример запроса
+Создание комментария:
 
 ```text
-GET http://localhost:3000/api/weather/Moscow?units=imperial
-```
+POST http://localhost:3001/api/comments
+Content-Type: application/json
 
-Ответ:
-
-```json
 {
-  "city": "Moscow",
-  "temp": 73,
-  "units": "F",
-  "condition": "clear"
+  "post_id": 5,
+  "author": "Кто-то",
+  "content": "проверка"
 }
 ```
 
-Если город не найден:
-
-```text
-GET http://localhost:3000/api/weather/Atlantis
-```
-
-Статус `404`, ответ:
+Ответ `201 Created`:
 
 ```json
 {
-  "error": "City not found"
+  "id": 1,
+  "post_id": 5,
+  "author": "Кто-то???",
+  "content": "проверка",
+  "created_at": "2026-12-11 10:00:00"
 }
 ```
 
-## Реализация PWA и офлайн-режим
+Пустой `content` — ошибка `400`:
 
-В HTML подключён `manifest.json`, который задаёт имя приложения, иконки,
-стартовый URL и режим отображения `standalone`.
+```json
+{
+  "error": "content is required"
+}
+```
 
-Service worker `sw.js` при установке кеширует страницы и статику:
-`/`, `/about`, `style.css`, `app.js`, `manifest.json` и иконки.
-Используется стратегия Cache First: сначала кеш, затем сеть.
+Фильтр по посту:
 
-После первой онлайн-загрузки страницы и статика открываются без сети.
-Для получения новых данных погоды требуется соединение с сервером.
+```text
+GET http://localhost:3001/api/comments?post_id=5
+```
+
+Ответ — массив комментариев этого поста.
+
+Удаление:
+
+```text
+DELETE http://localhost:3001/api/comments/1
+```
+
+Ответ `200 OK`:
+
+```json
+{
+  "message": "Comment deleted",
+  "id": 1
+}
+```
+
+Удаление несуществующего комментария — `404`:
+
+```json
+{
+  "error": "Comment not found"
+}
+```
+
+
