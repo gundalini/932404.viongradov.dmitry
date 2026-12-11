@@ -3,47 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Погода PWA — Лаб 6</title>
+    <title>Комментарии — Лабораторная 7</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="/style.css">
-    
-
-
-    <link rel="manifest" href="/manifest.json">
-
-    
-    <meta name="theme-color" content="#2563eb">
 </head>
 <body>
     <div class="container">
-        <nav>
-            <a href="/">Главная</a>
-            <a href="/about">О проекте</a>
-        </nav>
+        <header>
+            <h1>Комментарии к посту</h1>
+            <p class="subtitle">
+                Лабораторная работа №7 · Вариант 6 ·
+                Виноградов Дмитрий, группа 932404
+            </p>
+        </header>
 
-        <h1>Прогноз погоды</h1>
-        <p>Выберите город (или введите несуществующий для проверки 404):</p>
+        <section class="panel">
+            <h2>Добавить комментарий</h2>
+            <form id="addForm" class="form-grid">
+                <label>ID поста
+                    <input id="postId" type="number" min="0" value="1" required>
+                </label>
+                <label>Автор
+                    <input id="author" type="text" placeholder="Anonymous">
+                </label>
+                <label class="full">Содержание
+                    <textarea id="content" rows="3" placeholder="Текст комментария..." required></textarea>
+                </label>
+                <button type="submit">Отправить</button>
+            </form>
+        </section>
 
-        <div class="controls">
-            <select id="citySelect">
-                <option value="Moscow">Moscow</option>
-                <option value="London">London</option>
-                <option value="Tokyo">Tokyo</option>
-                <option value="Berlin">Berlin</option>
-                <option value="Paris">Paris</option>
-                <option value="Atlantis">Atlantis (тест 404)</option>
-            </select>
-
-            <select id="unitsSelect">
-                <option value="metric">°C (Metric)</option>
-                <option value="imperial">°F (Imperial)</option>
-            </select>
-
-            <button id="getWeatherBtn">Узнать</button>
-        </div>
-
-        <div id="result" class="result-box">
-            Нажмите «Узнать», чтобы сделать запрос к API...
-        </div>
+        <section class="panel">
+            <h2>Фильтр и список</h2>
+            <div class="filter-row">
+                <label>ID поста
+                    <input id="filterPostId" type="number" min="0" placeholder="все">
+                </label>
+                <button id="filterBtn" type="button">Показать</button>
+                <button id="allBtn" type="button" class="secondary">Все</button>
+                <button id="reloadBtn" type="button" class="secondary">Обновить</button>
+            </div>
+            <div id="status" class="status"></div>
+            <div id="list" class="comment-list"></div>
+        </section>
     </div>
 
     <script src="/app.js"></script>
