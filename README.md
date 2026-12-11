@@ -126,7 +126,6 @@ DELETE http://localhost:3001/api/comments/1
 
 ## Демонстрация работы
 
-Ниже — как это выглядит в браузере.
 
 ### Главная страница
 <img src="screenshots/01-main.png" alt="Главная страница" width="760">
