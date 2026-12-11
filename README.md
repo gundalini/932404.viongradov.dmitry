@@ -22,7 +22,6 @@
 - Node.js (v22.5+ — для встроенного модуля `node:sqlite`)
 - Express 5.3
 - Встроенный SQLite
-- HTML, CSS, JavaScript
 
 ## Структура проекта
 
