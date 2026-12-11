@@ -124,4 +124,20 @@ DELETE http://localhost:3001/api/comments/1
 }
 ```
 
+## Демонстрация работы
+
+Ниже — как это выглядит в браузере.
+
+### Главная страница
+<img src="screenshots/01-main.png" alt="Главная страница" width="760">
+
+### Добавление комментария
+<img src="screenshots/02-create.png" alt="Добавление комментария" width="760">
+
+### Фильтр по ID поста
+<img src="screenshots/03-filter.png" alt="Фильтр по посту" width="760">
+
+### Ошибка валидации (400)
+<img src="screenshots/04-error.png" alt="Ошибка валидации" width="760">
+
 
